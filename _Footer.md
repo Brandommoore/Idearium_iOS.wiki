@@ -1,4 +1,4 @@
-[Home](home_link) - [Replicate API](replicate_api_link) - [Bridge API](bridge_api_link)
+[Home](Home) - [Replicate API](Replicate API Diffusion Model) - [Bridge API](Bridge API)
 
 [home_link]: https://github.com/Brandommoore/Idearium_iOS/wiki
 [bridge_api_link]: https://github.com/Brandommoore/Idearium_iOS/wiki/Bridge-API
