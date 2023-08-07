@@ -25,3 +25,5 @@ classDiagram
 
     View --> ViewModel
 ```
+
+So, if i need to pass a data to the ViewModel we can call the declared function (in ViewModel) on the View
