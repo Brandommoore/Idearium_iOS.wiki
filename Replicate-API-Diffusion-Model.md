@@ -2,6 +2,11 @@
 
 There are some of my notes to understand how the API works and how i can get the call.
 
+
+
+
+
+
 ## API Workflow
 
 After read the documentation of the API we can know that the workflow is like this:
@@ -18,6 +23,68 @@ flowchart LR;
 The api returns a JSON, into this JSON there is a property called ```status```, and its value is starting in the first time. We need to use the ```id``` param to refetch the call to the API to get the final prediction. 
 
 For more details about how this workflow is implemented, go to the implement section of the wiki. -- WE NEED TO INSERT A LINK --
+
+
+
+
+
+## API Return Codes and Data
+
+The replicate API return two types of JSONs and StatusCodes. There are:
+
+### getPrediction
+```bash
+Status: 201 Created
+```
+```json
+{
+	"id": "7dgovbbbny7xmamt44ljhjqvzu",
+	"version": "ac732df83cea7fff18b8472768c88ad041fa750ff7682a21affe81863cbe77e4",
+	"input": {
+		"prompt": "iridiscent butterfly with a lot of rainbow eyes"
+	},
+	"logs": "",
+	"error": null,
+	"status": "starting",
+	"created_at": "2023-08-07T07:08:54.646162995Z",
+	"urls": {
+		"cancel": "https://api.replicate.com/v1/predictions/7dgovbbbny7xmamt44ljhjqvzu/cancel",
+		"get": "https://api.replicate.com/v1/predictions/7dgovbbbny7xmamt44ljhjqvzu"
+	}
+}
+```
+
+### refetchPrediction
+```bash
+Status: 200 OK
+```
+```json
+{
+	"id": "7dgovbbbny7xmamt44ljhjqvzu",
+	"version": "ac732df83cea7fff18b8472768c88ad041fa750ff7682a21affe81863cbe77e4",
+	"input": {
+		"prompt": "iridiscent butterfly with a lot of rainbow eyes"
+	},
+	"logs": "Using seed: 11614\n  0%|          | 0/50 [00:00<?, ?it/s]\n  4%|▍         | 2/50 [00:00<00:02, 19.32it/s]\n 10%|█         | 5/50 [00:00<00:02, 21.50it/s]\n 16%|█▌        | 8/50 [00:00<00:01, 22.17it/s]\n 22%|██▏       | 11/50 [00:00<00:01, 22.44it/s]\n 28%|██▊       | 14/50 [00:00<00:01, 22.59it/s]\n 34%|███▍      | 17/50 [00:00<00:01, 22.70it/s]\n 40%|████      | 20/50 [00:00<00:01, 22.77it/s]\n 46%|████▌     | 23/50 [00:01<00:01, 22.80it/s]\n 52%|█████▏    | 26/50 [00:01<00:01, 21.97it/s]\n 58%|█████▊    | 29/50 [00:01<00:00, 22.20it/s]\n 64%|██████▍   | 32/50 [00:01<00:00, 22.36it/s]\n 70%|███████   | 35/50 [00:01<00:00, 22.54it/s]\n 76%|███████▌  | 38/50 [00:01<00:00, 22.63it/s]\n 82%|████████▏ | 41/50 [00:01<00:00, 22.69it/s]\n 88%|████████▊ | 44/50 [00:01<00:00, 22.74it/s]\n 94%|█████████▍| 47/50 [00:02<00:00, 22.26it/s]\n100%|██████████| 50/50 [00:02<00:00, 22.40it/s]\n100%|██████████| 50/50 [00:02<00:00, 22.40it/s]\n",
+	"output": [
+		"https://pbxt.replicate.delivery/aMiaLWSKxGLYAxcXjgwqSguUVAxgm2yfyzCeWFcmfHZYUJviA/out-0.png"
+	],
+	"error": null,
+	"status": "succeeded",
+	"created_at": "2023-08-07T07:08:54.646162Z",
+	"started_at": "2023-08-07T07:08:58.265568Z",
+	"completed_at": "2023-08-07T07:09:01.637841Z",
+	"metrics": {
+		"predict_time": 3.372273
+	},
+	"urls": {
+		"cancel": "https://api.replicate.com/v1/predictions/7dgovbbbny7xmamt44ljhjqvzu/cancel",
+		"get": "https://api.replicate.com/v1/predictions/7dgovbbbny7xmamt44ljhjqvzu"
+	}
+}
+```
+
+
 
 ## Creating a call
 
