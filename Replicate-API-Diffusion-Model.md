@@ -125,7 +125,8 @@ classDiagram
     logs: String
     output: [String]
     error: JSONNull?
-    status, createdAt, startedAt, completedAt: String
+    status: String
+    createdAt, startedAt, completedAt: String
     metrics: Metrics
     urls: Urls
     }
