@@ -103,6 +103,7 @@ classDiagram
 
     note for RefecthPrediction "Data model that return refetchPrediction() call"
     note for GetPrediction "Data model that return getPrediction() call"
+    note for Prediction "Final Prediction Data Model"
 
     GetPrediction --> Prediction
     RefecthPrediction --> Prediction
