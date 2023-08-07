@@ -204,3 +204,33 @@ classDiagram
 
     }
 ```
+
+
+
+
+
+## API Implementation
+
+After everything mentioned above, we need to implement the calls to obtain a final prediction. As the call is to a broadcast model, the generation time can vary, but is usually around 3-4 seconds. For this reason, and to optimize calls to the API, we make a wait of 3 seconds in the refetchPrediction call. With a maximum of 9 seconds for the generation of the final prediction
+
+```mermaid
+---
+title: State Diagram Replicate API Implementation
+---
+
+flowchart LR
+
+GP --> SS
+SS --> STATUS
+STATUS -- Yes --> SC --> FP
+STATUS -- NO --> WAIT 
+WAIT --> RP --> STATUS
+
+GP[Get Prediction]
+RP[Refetch Prediction]
+STATUS{Status is succeed?}
+WAIT[/Wait 3 seconds/]
+SS[Status: starting]
+SC[Status: succeed]
+FP[Final Prediction]
+```
