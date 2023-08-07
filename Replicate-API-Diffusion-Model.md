@@ -226,8 +226,8 @@ STATUS -- Yes --> SC --> FP
 STATUS -- NO --> WAIT 
 WAIT --> RP --> STATUS
 
-GP[Get Prediction]
-RP[Refetch Prediction]
+GP["getPrediction()"]
+RP["refetchPrediction()"]
 STATUS{Status is succeed?}
 WAIT[/Wait 3 seconds/]
 SS[Status: starting]
