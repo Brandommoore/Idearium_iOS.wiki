@@ -28,6 +28,7 @@ For more details about how this workflow is implemented, go to the implement sec
 
 
 
+
 ## API Return Codes and Data
 
 The replicate API return two types of JSONs and StatusCodes. There are:
@@ -83,6 +84,29 @@ Status: 200 OK
 	}
 }
 ```
+
+
+
+
+
+## Prediction Model
+
+We need to transform all the data of the prediction into a model with only our needs.
+
+```mermaid
+
+---
+title: Prediction Model
+---
+
+classDiagram
+    class getPrediction
+
+```
+
+
+
+
 
 
 
