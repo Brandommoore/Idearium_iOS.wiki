@@ -169,3 +169,38 @@ After this example, we have five main things to use in our call:
     - Authorizarion: TOKEN
     - CALL URL: "api.replicate..."
 
+So finally, foo our URLSession we need:
+
+```mermaid
+---
+title: Conforming the URLSession
+---
+
+classDiagram
+
+    Method --> URLSession
+    Headers --> URLSession
+    Body --> URLSession
+    Server --> URLSession
+
+    class Method {
+        httpMethod = "POST"
+    }
+
+    class Headers {
+        forHTTPHeaderField: "Authorization" -> "Token r8_"
+        forHTTPHeaderField: "Content-Type" -> "application/json"
+    }
+
+    class Body {
+        BodyData -> "Version, Prompt"
+    }
+
+    class Server {
+        URL -> "api.replicate..."
+    }
+
+    class URLSession {
+
+    }
+```
