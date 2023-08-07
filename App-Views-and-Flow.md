@@ -9,7 +9,7 @@ In this application we find them with 5 main views, which are made up of:
 - LoadingView: A view showed during the generation
 
 
-## Secuence Diagram
+## App Flow
 
 Once all the previous views are displayed, this would be the main flow of the application:
 
