@@ -13,7 +13,7 @@ flowchart TD
    R --> B
    T --> B
    B --> I
-   T -- Model is equal --> I
+   T -. Model is equal .-> I
 ```
 
 This problem is caused because the two models of the APIs are bit different. So we need to transpose all data to the main Idea model. And this idea model is the model to ingest data on Tinybird.
