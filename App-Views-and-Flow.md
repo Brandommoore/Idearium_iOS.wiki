@@ -30,7 +30,7 @@ sequenceDiagram
     HOME->>DETAIL: User pulse the IdeaComponent
     HOME->>NEWART: User pulse the NewArtworkButton
     NEWART->>LOAD: User pulse the GenerateButton
-    LOAD->>DETAIL: After generation
+    LOAD-->>DETAIL: After generation
 
     DETAIL->>HOME: User pulse the returnButton
 
