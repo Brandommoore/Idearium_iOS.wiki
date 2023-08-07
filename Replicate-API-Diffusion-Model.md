@@ -100,7 +100,41 @@ title: Prediction Model
 ---
 
 classDiagram
-    class getPrediction
+
+    note for RefecthPrediction "Data model that return refetchPrediction() call"
+    note for GetPrediction "Data model that return getPrediction() call"
+
+    GetPrediction --> Prediction
+    RefecthPrediction --> Prediction
+
+    class GetPrediction {
+        id: String
+        version: String
+        input-prompt: String
+        logs: String
+        error: String
+        status: String
+        createdAt: String
+        urls: Urls
+    }
+
+    class RefecthPrediction {
+    id, version: String
+    input: Input
+    logs: String
+    output: [String]
+    error: JSONNull?
+    status, createdAt, startedAt, completedAt: String
+    metrics: Metrics
+    urls: Urls
+    }
+
+    class Prediction {
+        id: String?
+	    inputPrompt: String?
+	    output: String?
+	    status: String?
+    }
 
 ```
 
