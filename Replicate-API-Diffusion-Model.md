@@ -233,4 +233,8 @@ WAIT[/Wait 3 seconds/]
 SS[Status: starting]
 SC[Status: succeed]
 FP[Final Prediction]
+
+style FP stroke:#0f0
+style STATUS stroke:#00f
+style WAIT stroke:#f66,stroke-dasharray: 5 5
 ```
