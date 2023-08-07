@@ -33,7 +33,7 @@ For more details about how this workflow is implemented, go to the implement sec
 
 The replicate API return two types of JSONs and StatusCodes. There are:
 
-### getPrediction
+### getPrediction()
 ```bash
 Status: 201 Created
 ```
@@ -55,7 +55,7 @@ Status: 201 Created
 }
 ```
 
-### refetchPrediction
+### refetchPrediction()
 ```bash
 Status: 200 OK
 ```
@@ -169,7 +169,7 @@ After this example, we have five main things to use in our call:
     - Authorizarion: TOKEN
     - CALL URL: "api.replicate..."
 
-So finally, foo our URLSession we need:
+So finally, for our URLSession we need:
 
 ```mermaid
 ---
